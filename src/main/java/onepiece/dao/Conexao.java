@@ -31,8 +31,8 @@ public final class Conexao {
         try (Reader leitor = Files.newBufferedReader(ARQUIVO)) {
             dados.load(leitor);
         } catch (IOException e) {
-            throw new SQLException("Não foi possível ler o config.properties. Copie o "
-                    + "config.exemplo.properties com esse nome e coloque a sua senha.", e);
+            throw new SQLException("Não foi possível ler o config.properties. "
+                    + "Execute o programa na pasta do projeto.", e);
         }
         return dados;
     }

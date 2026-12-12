@@ -49,3 +49,8 @@ CREATE TABLE visitas (
     CONSTRAINT fk_visitas_piratas FOREIGN KEY (id_pirata) REFERENCES piratas (id_pirata),
     CONSTRAINT fk_visitas_ilhas FOREIGN KEY (id_ilha) REFERENCES ilhas (id_ilha)
 );
+
+-- Usuário do sistema, para ninguém precisar colocar a senha do root no projeto.
+-- Só acessa pelo próprio computador e só mexe nos dados do banco one_piece.
+CREATE USER IF NOT EXISTS 'onepiece'@'localhost' IDENTIFIED BY 'onepiece123';
+GRANT SELECT, INSERT, UPDATE, DELETE ON one_piece.* TO 'onepiece'@'localhost';

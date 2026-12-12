@@ -6,17 +6,18 @@ A documentação completa (requisitos, casos de uso, modelagem, dicionário de d
 
 ## Como executar
 
-É preciso ter Java 17 ou superior, Maven e MySQL 8.
+É preciso ter Java 17 ou superior, Maven e MySQL 8. **Não é preciso colocar a sua senha do MySQL no projeto.**
 
-1. No MySQL Workbench, abra e execute os scripts da pasta `sql`, nesta ordem:
-   - `01_criar_tabelas.sql`: cria o banco `one_piece`. **Se ele já existir, é apagado e recriado.**
+1. No MySQL Workbench, conectado como root, abra e execute os scripts da pasta `sql`, nesta ordem:
+   - `01_criar_tabelas.sql`: cria o banco `one_piece`. **Se ele já existir, é apagado e recriado.** Também cria o usuário `onepiece`, que o sistema usa e que só acessa esse banco.
    - `02_povoar.sql`: insere os dados.
-2. Copie `config.exemplo.properties` para `config.properties` e coloque o usuário e a senha do seu MySQL. Esse arquivo não vai para o GitHub.
-3. Na pasta do projeto, rode:
+2. Na pasta do projeto, rode:
 
    ```
    mvn compile exec:java
    ```
+
+Se o seu MySQL não estiver na porta 3306, mude a porta no `config.properties`.
 
 ## O que o sistema faz
 
