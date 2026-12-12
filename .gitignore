@@ -1,0 +1,6 @@
+target/
+.idea/
+*.iml
+.vscode/
+# guarda a senha do MySQL de cada um
+config.properties
