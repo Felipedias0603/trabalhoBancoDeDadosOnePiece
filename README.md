@@ -11,7 +11,7 @@ A documentação completa (requisitos, casos de uso, modelagem, dicionário de d
 1. No MySQL Workbench, conectado como root, abra e execute os scripts da pasta `sql`, nesta ordem:
    - `01_criar_tabelas.sql`: cria o banco `one_piece`. **Se ele já existir, é apagado e recriado.** Também cria o usuário `onepiece`, que o sistema usa e que só acessa esse banco.
    - `02_povoar.sql`: insere os dados.
-2. Na pasta do projeto, rode:
+2. No VS Code, com a extensão "Extension Pack for Java", abra a pasta do projeto e aperte **F5**. Se preferir o terminal, rode na pasta onde está o `pom.xml`:
 
    ```
    mvn compile exec:java
