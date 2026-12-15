@@ -42,6 +42,11 @@ public class MenuVisitas extends MenuCadastro<Visita> {
         int idIlha = console.lerCodigo("Código da ilha", ilhaAtual);
         LocalDate chegada = console.lerData("Data de chegada", novo ? null : atual.chegada());
         LocalDate saida = console.lerDataOpcional("Data de saída", novo ? null : atual.saida());
+        LocalDate hoje = LocalDate.now();
+        if (chegada.isAfter(hoje) || (saida != null && saida.isAfter(hoje))) {
+            System.out.println("As datas não podem ser depois de hoje. Nada foi salvo.");
+            return null;
+        }
         if (saida != null && saida.isBefore(chegada)) {
             System.out.println("A saída não pode ser antes da chegada. Nada foi salvo.");
             return null;

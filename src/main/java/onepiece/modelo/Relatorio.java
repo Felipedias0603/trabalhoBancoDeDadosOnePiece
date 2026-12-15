@@ -1,6 +1,9 @@
 package onepiece.modelo;
 
-/** As 12 consultas do trabalho, iguais às do arquivo sql/03_consultas.sql. */
+/**
+ * As 12 consultas do trabalho, iguais às do arquivo sql/03_consultas.sql.
+ * A única diferença é a 7: aqui o mês e o ano são parâmetros (?), lá são valores de exemplo.
+ */
 public enum Relatorio {
 
     PIRATAS_E_TRIPULACOES("Junção", "Piratas e suas tripulações",
@@ -40,12 +43,13 @@ public enum Relatorio {
             """),
 
     RECOMPENSA_POR_TRIPULACAO("Agrupamento", "Recompensas por tripulação",
-            "Mostra a soma e a maior recompensa de cada tripulação.", """
-            SELECT t.nome AS tripulacao, SUM(p.recompensa) AS recompensa_total, MAX(p.recompensa) AS maior_recompensa
+            "Mostra a soma e a maior recompensa de cada tripulação. Tripulação sem piratas aparece com zero.", """
+            SELECT t.nome AS tripulacao, COALESCE(SUM(p.recompensa), 0) AS total_recompensas,
+                   COALESCE(MAX(p.recompensa), 0) AS maior_recompensa
             FROM tripulacoes t
-            INNER JOIN piratas p ON p.id_tripulacao = t.id_tripulacao
+            LEFT JOIN piratas p ON p.id_tripulacao = t.id_tripulacao
             GROUP BY t.id_tripulacao, t.nome
-            ORDER BY recompensa_total DESC
+            ORDER BY total_recompensas DESC, t.nome
             """),
 
     ILHAS_MAIS_VISITADAS("Agrupamento", "Ilhas com mais de duas visitas",
@@ -60,7 +64,7 @@ public enum Relatorio {
 
     CHEGADAS_NO_MES("Datas", "Chegadas em um mês e ano",
             "Lista as chegadas do mês e ano informados.", """
-            SELECT p.nome AS pirata, i.nome AS ilha, DATE_FORMAT(v.data_chegada, '%d/%m/%Y') AS chegada
+            SELECT p.nome AS pirata, i.nome AS ilha, v.data_chegada
             FROM visitas v
             INNER JOIN piratas p ON p.id_pirata = v.id_pirata
             INNER JOIN ilhas i ON i.id_ilha = v.id_ilha
@@ -69,7 +73,7 @@ public enum Relatorio {
             """),
 
     DIAS_DE_PERMANENCIA("Datas", "Dias de permanência em cada ilha",
-            "Calcula os dias de cada visita. Se o pirata ainda não saiu, conta até hoje.", """
+            "Calcula os dias de cada visita (saída menos chegada). Se o pirata ainda não saiu, conta até hoje.", """
             SELECT p.nome AS pirata, i.nome AS ilha, v.data_chegada,
                    DATEDIFF(COALESCE(v.data_saida, CURDATE()), v.data_chegada) AS dias,
                    IF(v.data_saida IS NULL, 'Ainda na ilha', 'Encerrada') AS situacao

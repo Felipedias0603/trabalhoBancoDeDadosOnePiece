@@ -33,12 +33,13 @@ LEFT JOIN piratas p ON p.id_tripulacao = t.id_tripulacao
 GROUP BY t.id_tripulacao, t.nome
 ORDER BY total_piratas DESC, t.nome;
 
--- 5. Mostra a soma e a maior recompensa de cada tripulação.
-SELECT t.nome AS tripulacao, SUM(p.recompensa) AS recompensa_total, MAX(p.recompensa) AS maior_recompensa
+-- 5. Mostra a soma e a maior recompensa de cada tripulação. Tripulação sem piratas aparece com zero.
+SELECT t.nome AS tripulacao, COALESCE(SUM(p.recompensa), 0) AS total_recompensas,
+       COALESCE(MAX(p.recompensa), 0) AS maior_recompensa
 FROM tripulacoes t
-INNER JOIN piratas p ON p.id_tripulacao = t.id_tripulacao
+LEFT JOIN piratas p ON p.id_tripulacao = t.id_tripulacao
 GROUP BY t.id_tripulacao, t.nome
-ORDER BY recompensa_total DESC;
+ORDER BY total_recompensas DESC, t.nome;
 
 -- 6. Mostra somente as ilhas que receberam mais de duas visitas.
 SELECT i.nome AS ilha, COUNT(*) AS total_visitas
@@ -51,14 +52,14 @@ ORDER BY total_visitas DESC, i.nome;
 -- ================= FUNÇÕES DE DATAS =================
 
 -- 7. Lista as chegadas de um mês e ano (no sistema, o usuário informa os dois).
-SELECT p.nome AS pirata, i.nome AS ilha, DATE_FORMAT(v.data_chegada, '%d/%m/%Y') AS chegada
+SELECT p.nome AS pirata, i.nome AS ilha, v.data_chegada
 FROM visitas v
 INNER JOIN piratas p ON p.id_pirata = v.id_pirata
 INNER JOIN ilhas i ON i.id_ilha = v.id_ilha
 WHERE MONTH(v.data_chegada) = 7 AND YEAR(v.data_chegada) = 2024
 ORDER BY v.data_chegada, p.nome;
 
--- 8. Calcula os dias de cada visita. Se o pirata ainda não saiu, conta até hoje.
+-- 8. Calcula os dias de cada visita (saída menos chegada). Se o pirata ainda não saiu, conta até hoje.
 SELECT p.nome AS pirata, i.nome AS ilha, v.data_chegada,
        DATEDIFF(COALESCE(v.data_saida, CURDATE()), v.data_chegada) AS dias,
        IF(v.data_saida IS NULL, 'Ainda na ilha', 'Encerrada') AS situacao

@@ -28,7 +28,7 @@ Se o seu MySQL não estiver na porta 3306, mude a porta no `config.properties`.
 
 | Pasta | Conteúdo |
 |---|---|
-| `docs` | Documentação em PDF e o HTML que a gerou |
+| `docs` | Documentação em PDF |
 | `sql` | Criação das tabelas, povoamento e consultas |
 | `src/main/java/onepiece/modelo` | Dados de cada tabela e os relatórios |
 | `src/main/java/onepiece/dao` | Conexão e comandos SQL |
