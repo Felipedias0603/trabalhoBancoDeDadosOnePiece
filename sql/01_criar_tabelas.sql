@@ -20,8 +20,9 @@ CREATE TABLE piratas (
     CONSTRAINT pk_piratas PRIMARY KEY (id_pirata),
     CONSTRAINT uk_piratas_nome UNIQUE (nome),
     CONSTRAINT ck_piratas_recompensa CHECK (recompensa >= 0),
+    -- Excluir uma tripulação exclui também os seus piratas (e as visitas deles).
     CONSTRAINT fk_piratas_tripulacoes FOREIGN KEY (id_tripulacao)
-        REFERENCES tripulacoes (id_tripulacao)
+        REFERENCES tripulacoes (id_tripulacao) ON DELETE CASCADE
 );
 
 CREATE TABLE ilhas (
@@ -46,8 +47,11 @@ CREATE TABLE visitas (
     CONSTRAINT pk_visitas PRIMARY KEY (id_visita),
     CONSTRAINT uk_visitas UNIQUE (id_pirata, id_ilha, data_chegada),
     CONSTRAINT ck_visitas_datas CHECK (data_saida IS NULL OR data_saida >= data_chegada),
-    CONSTRAINT fk_visitas_piratas FOREIGN KEY (id_pirata) REFERENCES piratas (id_pirata),
-    CONSTRAINT fk_visitas_ilhas FOREIGN KEY (id_ilha) REFERENCES ilhas (id_ilha)
+    -- Excluir um pirata ou uma ilha exclui também as visitas ligadas a ele.
+    CONSTRAINT fk_visitas_piratas FOREIGN KEY (id_pirata)
+        REFERENCES piratas (id_pirata) ON DELETE CASCADE,
+    CONSTRAINT fk_visitas_ilhas FOREIGN KEY (id_ilha)
+        REFERENCES ilhas (id_ilha) ON DELETE CASCADE
 );
 
 -- Usuário do sistema, para ninguém precisar colocar a senha do root no projeto.

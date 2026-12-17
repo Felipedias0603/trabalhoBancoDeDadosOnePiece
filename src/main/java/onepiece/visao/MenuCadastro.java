@@ -29,6 +29,14 @@ public abstract class MenuCadastro<T> {
     /** Recebe null na inserção. Devolve null se os dados não puderem ser aceitos. */
     protected abstract T lerCampos(T atual) throws SQLException;
 
+    /**
+     * Texto mostrado antes de confirmar uma exclusão, dizendo o que o banco
+     * apaga junto (ON DELETE CASCADE). Null quando nada mais é apagado.
+     */
+    protected String avisoExclusao() {
+        return null;
+    }
+
     public void abrir() {
         while (true) {
             System.out.println("\n--- " + titulo + " ---");
@@ -88,6 +96,10 @@ public abstract class MenuCadastro<T> {
             return;
         }
         imprimir(List.of(atual));
+        String aviso = avisoExclusao();
+        if (aviso != null) {
+            System.out.println("ATENÇÃO: " + aviso);
+        }
         if (console.confirmar("Confirma a exclusão?")) {
             dao.excluir(id);
             System.out.println("Registro excluído.");

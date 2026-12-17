@@ -12,6 +12,11 @@ public class MenuIlhas extends MenuCadastro<Ilha> {
     }
 
     @Override
+    protected String avisoExclusao() {
+        return "todas as visitas a esta ilha também serão excluídas.";
+    }
+
+    @Override
     protected List<String> colunas() {
         return List.of("Código", "Nome", "Mar", "Descrição");
     }

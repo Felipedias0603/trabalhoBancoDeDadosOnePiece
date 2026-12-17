@@ -12,6 +12,11 @@ public class MenuTripulacoes extends MenuCadastro<Tripulacao> {
     }
 
     @Override
+    protected String avisoExclusao() {
+        return "todos os piratas desta tripulação e as visitas deles também serão excluídos.";
+    }
+
+    @Override
     protected List<String> colunas() {
         return List.of("Código", "Nome", "Navio");
     }

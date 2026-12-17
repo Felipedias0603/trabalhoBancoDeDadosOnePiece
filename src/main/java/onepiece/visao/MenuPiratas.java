@@ -18,6 +18,11 @@ public class MenuPiratas extends MenuCadastro<Pirata> {
     }
 
     @Override
+    protected String avisoExclusao() {
+        return "todas as visitas deste pirata também serão excluídas.";
+    }
+
+    @Override
     protected List<String> colunas() {
         return List.of("Código", "Nome", "Função", "Recompensa", "Tripulação");
     }
