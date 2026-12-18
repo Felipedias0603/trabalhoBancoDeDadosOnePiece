@@ -1,8 +1,7 @@
 package onepiece.modelo;
 
 /**
- * As 12 consultas do trabalho, iguais às do arquivo sql/03_consultas.sql.
- * A única diferença é a 7: aqui o mês e o ano são parâmetros (?), lá são valores de exemplo.
+ * As 12 consultas do trabalho.
  */
 public enum Relatorio {
 
