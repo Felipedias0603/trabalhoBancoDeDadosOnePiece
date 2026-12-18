@@ -1,4 +1,4 @@
--- Cria o banco do zero. ATENÇÃO: apaga o banco one_piece, se ele já existir.
+-- Cria o banco do zero. 
 DROP DATABASE IF EXISTS one_piece;
 CREATE DATABASE one_piece CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci;
 USE one_piece;

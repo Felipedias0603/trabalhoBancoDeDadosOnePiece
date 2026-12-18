@@ -1,5 +1,5 @@
 -- Rodar depois do 01_criar_tabelas.sql.
--- As datas das visitas são fictícias, pois a obra não usa o nosso calendário.
+-- As datas das visitas são falsas, pois o anime não usa o nosso calendário.
 USE one_piece;
 
 INSERT INTO tripulacoes (id_tripulacao, nome, navio) VALUES

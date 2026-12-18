@@ -1,4 +1,4 @@
--- As 12 consultas do trabalho. São as mesmas do menu de relatórios do sistema.
+-- As 12 consultas do trabalho. .
 USE one_piece;
 
 -- ===================== JUNÇÕES =====================
