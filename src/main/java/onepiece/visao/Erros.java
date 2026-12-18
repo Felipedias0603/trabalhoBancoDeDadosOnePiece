@@ -14,7 +14,7 @@ public final class Erros {
             case 1049, 1146 -> "Banco não encontrado. Execute os scripts da pasta sql.";
             case 1062 -> "Já existe um registro com esses dados.";
             case 1451 -> "Não dá para excluir: existem registros ligados a este. "
-                    + "Execute o sql/04_delete_cascata.sql como root para ativar a exclusão em cascata.";
+                    + "Execute o sql/01_criar_tabelas.sql como root para recriar o banco com exclusão em cascata.";
             case 1452 -> "O código informado não existe na tabela relacionada.";
             case 3819 -> "Os valores informados não respeitam as regras do banco.";
             default -> "Erro no banco de dados: " + e.getMessage();
